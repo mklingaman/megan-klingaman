@@ -1,104 +1,91 @@
-import * as stylex from '@stylexjs/stylex';
+import * as stylex from "@stylexjs/stylex";
 
 import Image from "next/image";
-import styles from "./page.module.css";
+import { Typography } from "@/components/Typography";
+import { colorTokens } from "@/components/colorTokens.stylex";
+import { globalTokens } from "@/components/globalTokens.stylex";
+import { mergeStyleXProps } from "@/utilities/mergeStylexProps";
 
-const baseStyles = stylex.create({
-  type: {
-    fontSize: '3rem',
-  }
-})
+const styles = stylex.create({
+  main: {
+    paddingTop: "4rem",
+  },
+  grid: {
+    alignItems: "center",
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fill, minmax(18rem, 1fr))",
+    gridGap: "2rem",
+    justifyItems: "center",
+  },
+  imgContainer: {
+    paddingTop: "2rem",
+    paddingLeft: "2rem",
+    position: "relative",
+  },
+  img: {
+    borderRadius: globalTokens.borderRadius8,
+  },
+  imgBorder: {
+    borderWidth: "0.25rem",
+    borderStyle: "solid",
+    borderColor: colorTokens.surfaceIndicator,
+    borderRadius: globalTokens.borderRadius16,
+    height: "90%",
+    position: "absolute",
+    width: "90%",
+    left: 0,
+    top: 0,
+    zIndex: -1,
+  },
+});
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <p {...stylex.props(baseStyles.type)}>Hello</p>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+    <main
+      {...mergeStyleXProps(
+        stylex.props(styles.main),
+        "base-48 container default-padding"
+      )}
+    >
+      <div {...stylex.props(styles.grid)}>
+        <div>
+          <Typography>Hi, my name is</Typography>
+          <Typography as="h1" styleOf="headlineLarge">
+            Megan Klingaman
+          </Typography>
+          <Typography>I'm a software engineer with passion for CSS and accessibilty.</Typography>
         </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+
+        <div {...stylex.props(styles.imgContainer)}>
+          <span {...stylex.props(styles.imgBorder)} />
           <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+            src="/Megan.jpg"
+            alt="Megan Klingaman"
+            width={320}
+            height={389}
+            priority
+            {...stylex.props(styles.img)}
           />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        </div>
+      </div>
+
+      <section className="base-20">
+        <Typography as="h2" styleOf="headlineMedium">
+          About Me
+        </Typography>
+        <Typography>
+          I’ve spent the past 10 years across different areas of design and
+          development. I started at a newspaper with design and advertising,
+          then grew my development skills in digital marketing and website
+          design. Currently, I work as a software engineer with a focus in UI
+          and accessibilty.
+        </Typography>
+        <Typography>
+          Outside of work you'll find me working with my horses and throwing a
+          ball for my border collie. I love being outdoors, whether that's
+          hiking, riding or soaking up the sun.
+        </Typography>
+      </section>
+    </main>
   );
 }
