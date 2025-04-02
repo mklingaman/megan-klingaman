@@ -53,7 +53,9 @@ export default function Home() {
           <Typography as="h1" styleOf="headlineLarge">
             Megan Klingaman
           </Typography>
-          <Typography>I'm a software engineer with passion for CSS and accessibilty.</Typography>
+          <Typography>
+            I&apos;m a software engineer with passion for CSS and accessibilty.
+          </Typography>
         </div>
 
         <div {...stylex.props(styles.imgContainer)}>
@@ -74,16 +76,16 @@ export default function Home() {
           About Me
         </Typography>
         <Typography>
-          I’ve spent the past 10 years across different areas of design and
+          I&apos;ve spent the past 10 years across different areas of design and
           development. I started at a newspaper with design and advertising,
           then grew my development skills in digital marketing and website
           design. Currently, I work as a software engineer with a focus in UI
           and accessibilty.
         </Typography>
         <Typography>
-          Outside of work you'll find me working with my horses and throwing a
-          ball for my border collie. I love being outdoors, whether that's
-          hiking, riding or soaking up the sun.
+          Outside of work you&apos;ll find me working with my horses and
+          throwing a ball for my border collie. I love being outdoors, whether
+          that&apos;s hiking, riding or soaking up the sun.
         </Typography>
       </section>
     </main>
