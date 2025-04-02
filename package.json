@@ -9,17 +9,23 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@stylexjs/stylex": "^0.11.1",
+    "next": "15.2.4",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "next": "15.2.4"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@babel/runtime": "^7.27.0",
+    "@eslint/eslintrc": "^3",
+    "@stylexjs/babel-plugin": "^0.11.1",
+    "@stylexjs/postcss-plugin": "^0.11.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.21",
     "eslint": "^9",
     "eslint-config-next": "15.2.4",
-    "@eslint/eslintrc": "^3"
+    "postcss": "^8.5.3",
+    "typescript": "^5"
   }
 }

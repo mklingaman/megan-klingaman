@@ -1,10 +1,19 @@
+import * as stylex from '@stylexjs/stylex';
+
 import Image from "next/image";
 import styles from "./page.module.css";
+
+const baseStyles = stylex.create({
+  type: {
+    fontSize: '3rem',
+  }
+})
 
 export default function Home() {
   return (
     <div className={styles.page}>
       <main className={styles.main}>
+        <p {...stylex.props(baseStyles.type)}>Hello</p>
         <Image
           className={styles.logo}
           src="/next.svg"
