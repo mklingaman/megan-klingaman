@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { textTokens, TextTokenTypes } from "./textTokens.stylex";
+import { textTokens, TextTokenTypes } from "../styles/textTokens.stylex";
 
 export type TypographyProps = {
   as?:
@@ -21,7 +21,7 @@ export type TypographyProps = {
 export function Typography({
   as,
   children,
-  styleOf = "bodyLarge",
+  styleOf = "bodyMedium",
   ...props
 }: TypographyProps) {
   const Element = as || "p";

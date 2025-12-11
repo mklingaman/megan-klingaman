@@ -1,17 +1,18 @@
 import * as stylex from "@stylexjs/stylex";
 import { Slot, Slottable } from "@radix-ui/react-slot";
-import { textTokens, TextTokenTypes } from "./textTokens.stylex";
-import { colorTokens } from "./colorTokens.stylex";
-import { globalTokens } from "./globalTokens.stylex";
 
-export interface TextLinkProps
+import { textTokens, TextTokenTypes } from "../styles/textTokens.stylex";
+import { colorTokens } from "../styles/colorTokens.stylex";
+import { globalTokens } from "../styles/globalTokens.stylex";
+
+export interface InlineLinkProps
   extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   asChild?: boolean;
   children: React.ReactNode;
   styleOf?: TextTokenTypes;
 }
 
-export const textLinkStyles = stylex.create({
+export const inlineLinkStyles = stylex.create({
   base: {
     color: {
       default: colorTokens.contentLinkPrimary,
@@ -19,27 +20,23 @@ export const textLinkStyles = stylex.create({
       ":hover": colorTokens.contentLinkPrimaryHover,
       ":active": colorTokens.contentLinkPrimaryHover,
     },
-    textDecoration: {
-      default: "none",
-      ":hover": "underline",
-    },
     cursor: "pointer",
     outline: {
       ":focus-visible": globalTokens.focusRing,
       ":hover": "none",
       ":active": "none",
     },
-    padding: "0.25rem 0.5rem",
+    padding: "0.25rem",
   },
 });
 
-export function TextLink({
+export function InlineLink({
   asChild,
   children,
-  styleOf = "bodyLarge",
+  styleOf = "bodyMedium",
   target,
   ...props
-}: TextLinkProps) {
+}: InlineLinkProps) {
   const Element = asChild ? Slot : "a";
   return (
     <Element
@@ -48,7 +45,7 @@ export function TextLink({
       {...stylex.props([
         textTokens.base,
         textTokens[styleOf],
-        textLinkStyles.base,
+        inlineLinkStyles.base,
       ])}
     >
       <Slottable>{children}</Slottable>

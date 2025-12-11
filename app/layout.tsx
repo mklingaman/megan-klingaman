@@ -1,10 +1,11 @@
 import * as stylex from "@stylexjs/stylex";
-
 import type { Metadata } from "next";
+
+import { TextLink } from "@/app/components";
+import { mergeStyleXProps } from "@/app/utilities";
+
+import { colorTokens } from "./styles/colorTokens.stylex";
 import "./globals.css";
-import { colorTokens } from "@/components/colorTokens.stylex";
-import { TextLink } from "@/components/TextLink";
-import { mergeStyleXProps } from "@/utilities/mergeStylexProps";
 
 export const metadata: Metadata = {
   title: "Megan Klingaman, Front End Software Engineer",

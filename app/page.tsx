@@ -1,10 +1,12 @@
 import * as stylex from "@stylexjs/stylex";
-
 import Image from "next/image";
-import { Typography } from "@/components/Typography";
-import { colorTokens } from "@/components/colorTokens.stylex";
-import { globalTokens } from "@/components/globalTokens.stylex";
-import { mergeStyleXProps } from "@/utilities/mergeStylexProps";
+
+import { TextLink, InlineLink, Typography } from "@/app/components";
+import { mergeStyleXProps } from "@/app/utilities";
+import Larch from "@/public/LarchWoodworks.jpg";
+
+import { colorTokens } from "./styles/colorTokens.stylex";
+import { globalTokens } from "./styles/globalTokens.stylex";
 
 const styles = stylex.create({
   main: {
@@ -37,6 +39,18 @@ const styles = stylex.create({
     top: 0,
     zIndex: -1,
   },
+  divider: {
+    borderColor: colorTokens.surfaceIndicator,
+    width: "25%",
+    marginLeft: "auto",
+    marginRight: "auto",
+  },
+  projectsGrid: {
+    alignItems: "center",
+    display: "grid",
+    gridGap: "2rem",
+    gridTemplateColumns: "repeat(auto-fill, minmax(16rem, 1fr))",
+  },
 });
 
 export default function Home() {
@@ -44,7 +58,7 @@ export default function Home() {
     <main
       {...mergeStyleXProps(
         stylex.props(styles.main),
-        "base-48 container default-padding"
+        "base-52 container default-padding"
       )}
     >
       <div {...stylex.props(styles.grid)}>
@@ -87,6 +101,44 @@ export default function Home() {
           throwing a ball for my border collie. I love being outdoors, whether
           that&apos;s hiking, riding or soaking up the sun.
         </Typography>
+      </section>
+
+      <hr {...stylex.props(styles.divider)} />
+
+      <section className="base-20">
+        <Typography as="h2" styleOf="headlineMedium">
+          Projects
+        </Typography>
+
+        <div {...stylex.props(styles.projectsGrid)}>
+          <div className="base-16">
+            <article className="base-8">
+              <TextLink href="https://larchwoodworks.com/" target="_blank">
+                Larch Woodworks
+              </TextLink>
+              <Typography styleOf="bodyMedium">
+                Marketing site and future admin side.{" "}
+                <InlineLink
+                  target="_blank"
+                  href="https://gitlab.com/mklink/larch-woodworks"
+                >
+                  View code
+                </InlineLink>
+              </Typography>
+            </article>
+
+            <Image
+              src={Larch}
+              alt="Larch Woodworks"
+              sizes="100vw"
+              style={{
+                width: "100%",
+                height: "auto",
+                borderRadius: "0.75rem",
+              }}
+            />
+          </div>
+        </div>
       </section>
     </main>
   );

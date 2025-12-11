@@ -1,12 +1,18 @@
+const babelConfig = require('./babel.config');
+
 module.exports = {
-    plugins: {
-        '@stylexjs/postcss-plugin': {
-            include: [
-                'app/**/*.{js,jsx,ts,tsx}',
-                'components/**/*.{js,jsx,ts,tsx}',
-            ],
-            useCSSLayers: true,
+  plugins: {
+    '@stylexjs/postcss-plugin': {
+      include: ['app/**/*.{js,jsx,ts,tsx}', 'components/**/*.{js,jsx,ts,tsx}'],
+      babelConfig: {
+        babelrc: false,
+        parserOpts: {
+          plugins: ['typescript', 'jsx'],
         },
-        autoprefixer: {},
+        plugins: babelConfig.plugins,
+      },
+      useCSSLayers: true,
     },
+    autoprefixer: {},
+  },
 };
