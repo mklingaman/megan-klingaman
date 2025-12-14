@@ -21,7 +21,7 @@ export type TypographyProps = {
 export function Typography({
   as,
   children,
-  styleOf = "bodyMedium",
+  styleOf = "body",
   ...props
 }: TypographyProps) {
   const Element = as || "p";

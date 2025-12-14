@@ -14,13 +14,15 @@ export interface InlineLinkProps
 
 export const inlineLinkStyles = stylex.create({
   base: {
+    borderRadius: globalTokens.borderRadius8,
     color: {
-      default: colorTokens.contentLinkPrimary,
-      ":focus-visible": colorTokens.contentLinkPrimaryHover,
-      ":hover": colorTokens.contentLinkPrimaryHover,
-      ":active": colorTokens.contentLinkPrimaryHover,
+      default: colorTokens.contentActionPrimary,
+      ":focus-visible": colorTokens.contentActionPrimaryHover,
+      ":hover": colorTokens.contentActionPrimaryHover,
+      ":active": colorTokens.contentActionPrimary,
     },
     cursor: "pointer",
+    fontWeight: 500,
     outline: {
       ":focus-visible": globalTokens.focusRing,
       ":hover": "none",
@@ -33,7 +35,7 @@ export const inlineLinkStyles = stylex.create({
 export function InlineLink({
   asChild,
   children,
-  styleOf = "bodyMedium",
+  styleOf = "body",
   target,
   ...props
 }: InlineLinkProps) {

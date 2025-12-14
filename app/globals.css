@@ -1,15 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
-
 html,
 body {
   border: 0;
   font-size: 100%;
   margin: 0;
-  padding: 0;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 body {
-  font-family: "Urbanist", sans-serif;
+  font-family: "Montserrat", sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -34,15 +33,27 @@ h6 {
 }
 
 .container {
-  margin: 0 auto;
-  max-width: 54rem;
+  max-width: 52rem;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.default-padding {
-  padding-top: 2rem;
-  padding-left: 3.5rem;
-  padding-right: 3.5rem;
-  padding-bottom: 3rem;
+.small-container {
+  max-width: 38rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.padding-default {
+  padding: 1.5rem 1.5rem;
+}
+
+.padding-large {
+  padding: 2.5rem 1.5rem;
+}
+
+.padding-xxlarge {
+  padding: 5.5rem 1.5rem;
 }
 
 .visually-hidden {
@@ -79,6 +90,30 @@ h6 {
 
 .base-52>*+* {
   margin-top: 3.25rem;
+}
+
+@keyframes fadeFromOpaque {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeToOpaque {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeFromTransparent {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeToTransparent {
+  to {
+    opacity: 0;
+  }
 }
 
 @stylex;

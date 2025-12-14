@@ -5,36 +5,59 @@ import { globalTokens } from "./globalTokens.stylex";
 
 export const textTokens = stylex.create({
   base: {
-    color: colorTokens.contentPrimary,
     fontFamily: globalTokens.primaryFont,
+    color: colorTokens.contentPrimary,
     lineHeight: 1.5,
-    letterSpacing: 0.12,
   },
-  headlineLarge: {
-    fontSize: "2.5rem",
+  headlineOne: {
+    fontSize: "clamp(1.75rem, calc(8vw - 2rem), 2.25rem)",
     fontWeight: 700,
   },
-  headlineMedium: {
-    fontSize: "1.875rem",
-    fontWeight: 700,
-  },
-  bodyLarge: {
-    fontSize: "1.25rem",
+  headlineTwo: {
+    fontSize: "clamp(1.5rem, calc(8vw - 1rem), 1.875rem)",
     fontWeight: 500,
   },
-  bodyMedium: {
-    fontSize: "1rem",
+  headlineThree: {
+    color: colorTokens.contentSecondary,
+    fontSize: "clamp(1.5rem, calc(8vw - 1rem), 1.75rem)",
     fontWeight: 500,
+  },
+  headlineFour: {
+    fontSize: "clamp(1.25rem, calc(8vw - 1rem), 1.5rem)",
+    fontWeight: 400,
+  },
+  headlineFive: {
+    color: colorTokens.contentSecondary,
+    fontSize: "clamp(1.25rem, calc(8vw - 1rem), 1.5rem)",
+    fontWeight: 400,
   },
   bodySmall: {
     fontSize: "0.875rem",
-    fontWeight: 500,
+    fontWeight: 400,
+  },
+  body: {
+    fontSize: "1rem",
+    fontWeight: 400,
+  },
+  bodyLarge: {
+    fontSize: "1.25rem",
+    fontWeight: 400,
+  },
+  list: {
+    marginBlockStart: 0,
+    marginBlockEnd: 0,
+    marginLeft: "0.875rem",
+    padding: 0,
   },
 });
 
 export type TextTokenTypes =
-  | "headlineLarge"
-  | "headlineMedium"
-  | "bodyLarge"
-  | "bodyMedium"
-  | "bodySmall";
+| "headlineOne"
+| "headlineTwo"
+| "headlineThree"
+| "headlineFour"
+| "headlineFive"
+| "bodySmall"
+| "body"
+| "bodyLarge"
+| "list";

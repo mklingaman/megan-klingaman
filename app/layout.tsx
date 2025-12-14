@@ -1,28 +1,58 @@
+import * as React from "react";
 import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { Montserrat } from 'next/font/google'
 
 import { TextLink } from "@/app/components";
-import { mergeStyleXProps } from "@/app/utilities";
+import { DarkMode } from "@/app/components/DarkMode";
 
 import { colorTokens } from "./styles/colorTokens.stylex";
 import "./globals.css";
 
+const PrimaryFont = Montserrat({
+  variable: "--raleway",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
-  title: "Megan Klingaman, Front End Software Engineer",
-  description: "Software engineer with a focus in UI and accessibilty",
+  title: "Megan Klingaman, Frontend Software Engineer",
+  description: "Frontend Software Engineer with a focus in UI and accessibilty",
 };
 
 const baseStyles = stylex.create({
   base: {
     backgroundColor: colorTokens.surfacePrimary,
+    paddingTop: "4rem",
+  },
+  light: {
+    colorScheme: "light",
+  },
+  dark: {
+    colorScheme: "dark",
+  },
+  system: {
+    colorScheme: "light dark",
   },
   header: {
-    textAlign: "right",
+    alignItems: "center",
+    borderColor: colorTokens.border,
+    borderStyle: "solid",
+    borderWidth: "1px",
+    borderRadius: "10rem",
+    display: "flex",
+    justifyContent: "space-between",
+    padding: "0.5rem 1rem",
+    textAlign: "center",
+  },
+  menu: {
+    display: 'flex',
+    gap: '1rem'
   },
   decorativeLine: {
     borderLeftWidth: "2px",
     borderLeftStyle: "solid",
-    borderLeftColor: colorTokens.surfaceIndicator,
+    borderLeftColor: colorTokens.border,
     position: "fixed",
     bottom: 0,
   },
@@ -36,27 +66,40 @@ const baseStyles = stylex.create({
   },
 });
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const savedTheme = (await cookies()).get("color-theme");
+  const theme = savedTheme?.value || "dark";
+
+  const themeColors = theme === "light" ? "light" : "dark";
+
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={PrimaryFont.className}
+      {...stylex.props(baseStyles[themeColors])}
+    >
       <body {...stylex.props(baseStyles.base)}>
-        <header
-          {...mergeStyleXProps(
-            stylex.props(baseStyles.header),
-            "container default-padding"
-          )}
-        >
-          <TextLink
-            href="https://gitlab.com/mklink/megan-klingaman-portfolio"
-            target="_blank"
-          >
-            Code
-          </TextLink>
-        </header>
+        <div className="container padding-default">
+          <header {...stylex.props(baseStyles.header)}>
+            <div {...stylex.props(baseStyles.menu)}>
+              <TextLink href="#work">Work</TextLink>
+              <TextLink href="#about">About</TextLink>
+              <TextLink
+                href="https://www.linkedin.com/in/megan-klingaman/"
+                target="_blank"
+              >
+                LinkenIn
+              </TextLink>
+            </div>
+
+            <DarkMode initialTheme={theme} />
+          </header>
+        </div>
+
         <div
           {...stylex.props([
             baseStyles.decorativeLine,

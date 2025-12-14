@@ -14,12 +14,15 @@ export interface TextLinkProps
 
 export const textLinkStyles = stylex.create({
   base: {
+    borderRadius: globalTokens.borderRadius8,
     color: {
-      default: colorTokens.contentLinkPrimary,
-      ":focus-visible": colorTokens.contentLinkPrimaryHover,
-      ":hover": colorTokens.contentLinkPrimaryHover,
-      ":active": colorTokens.contentLinkPrimaryHover,
+      default: colorTokens.contentActionPrimary,
+      ":focus-visible": colorTokens.contentActionPrimaryHover,
+      ":hover": colorTokens.contentActionPrimaryHover,
+      ":active": colorTokens.contentActionPrimary,
     },
+    display: "inline-block",
+    fontWeight: 500,
     textDecoration: {
       default: "none",
       ":hover": "underline",
@@ -37,7 +40,7 @@ export const textLinkStyles = stylex.create({
 export function TextLink({
   asChild,
   children,
-  styleOf = "bodyLarge",
+  styleOf = "body",
   target,
   ...props
 }: TextLinkProps) {
