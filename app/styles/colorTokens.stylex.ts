@@ -4,7 +4,7 @@ import { colorPrimitives } from "./colorPrimitiives.stylex";
 export const colorTokens = stylex.defineVars({
   // surface
   surfacePrimary: `light-dark(${colorPrimitives.light10} , ${colorPrimitives.dark10})`,
-  surfaceSecondary: `light-dark(${colorPrimitives.light20}, ${colorPrimitives.darkTonal10})`,
+  surfaceSecondary: `light-dark(${colorPrimitives.light20}, ${colorPrimitives.dark20})`,
   surfaceInput: `light-dark(${colorPrimitives.light10}, ${colorPrimitives.dark10})`,
   // content
   contentPrimary: `light-dark(${colorPrimitives.dark10}, ${colorPrimitives.light10})`,

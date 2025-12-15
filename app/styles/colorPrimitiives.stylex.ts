@@ -6,7 +6,7 @@ export const colorPrimitives = stylex.defineVars({
   light0: "#ffffff",
   /** primary dark colors */
   dark10: "#02011c",
-  dark20: "#1d1e31",
+  dark20: "#0d0d19",
   dark30: "#353647",
   dark40: "#4f4f5f",
   dark50: "#4f4f5f",

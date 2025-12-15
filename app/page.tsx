@@ -16,6 +16,7 @@ import { globalTokens } from "./styles/globalTokens.stylex";
 const styles = stylex.create({
   main: {
     paddingTop: "4rem",
+    paddingBottom: "4rem",
   },
   grid: {
     alignItems: "center",
@@ -103,9 +104,9 @@ export default function Home() {
     <main {...mergeStyleXProps(stylex.props(styles.main), "base-52")}>
       <section className="container padding-default">
         <Typography as="h1" styleOf="headlineOne">
-          I'm Megan — a Frontend Software Engineer.{" "}
+          I'm Megan — a Frontend Software Engineer,{" "}
           <Typography as="span" styleOf="headlineThree">
-            With passion for CSS and Accessibilty.
+            with passion for CSS and accessibility.
           </Typography>
         </Typography>
       </section>
