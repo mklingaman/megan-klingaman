@@ -44,7 +44,7 @@ const styles = stylex.create({
     borderRadius: globalTokens.borderRadius24,
     display: "flex",
     justifyContent: "center",
-    padding: "0.5rem 0.5rem",
+    padding: "0.125rem 0.25rem",
   },
   /** About Section */
   grid: {
@@ -111,10 +111,11 @@ export default function Home() {
   return (
     <div className="base-96 container padding-default">
       <section {...stylex.props(styles.introSection)}>
+        <Typography styleOf="headlineFour">Megan Klingaman</Typography>
         <Typography as="h1" styleOf="headlineOne">
-          I'm Megan — a Frontend Software Engineer,{" "}
+          Frontend Software Engineer,{" "}
           <Typography as="span" styleOf="headlineThree">
-            with passion for CSS and accessibility.
+            with a passion for CSS and accessibility.
           </Typography>
         </Typography>
       </section>
