@@ -11,6 +11,9 @@ export const colorPrimitives = stylex.defineVars({
   primary20: "#8ba0a5",
   primary10: "#cad2d8",
   primary0: "#f2f2f2",
+  /** opacity */
+  green20_66: '#dde3e5a8',
+  blue80_66: '#1d262fa8',
   /** tints / shades primary50 */
   blue10: "#dee1e4",
   blue20: "#bec3ca",

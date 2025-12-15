@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { flushSync } from "react-dom";
 import * as stylex from "@stylexjs/stylex";
 import { useToggleState } from "react-stately";
 import { useFocusRing, useSwitch, AriaSwitchProps } from "react-aria";
@@ -59,11 +60,15 @@ function Toggle(props: AriaSwitchProps) {
 export function DarkMode({ initialTheme }: { initialTheme: string }) {
   const [theme, setTheme] = React.useState(initialTheme);
 
-  async function handleClick() {
-    const nextTheme = theme === "light" ? "dark" : "light";
+  function handleClick() {
+    document.startViewTransition(() => {
+      flushSync(async () => {
+        const nextTheme = theme === "light" ? "dark" : "light";
 
-    await cookieAction(nextTheme);
-    setTheme(nextTheme);
+        await cookieAction(nextTheme);
+        setTheme(nextTheme);
+      });
+    });
   }
 
   return <Toggle onChange={handleClick} />;

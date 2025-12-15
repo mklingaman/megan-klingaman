@@ -4,6 +4,8 @@ import Image from "next/image";
 import { InlineLink, Typography } from "@/app/components";
 import { mergeStyleXProps } from "@/app/utilities";
 import Larch from "@/public/LarchWoodworks.jpg";
+import NextLogo from "@/public/nextjs.svg";
+import ConvexLogo from "@/public/convex.svg";
 
 import SnipBear from "@/public/snippet-bear.jpg";
 import SnipSnow from "@/public/snippet-snowshoe.jpg";
@@ -12,12 +14,39 @@ import SnipHamock from "@/public/snippet-hamock.jpg";
 
 import { colorTokens } from "./styles/colorTokens.stylex";
 import { globalTokens } from "./styles/globalTokens.stylex";
+import { animationStyles } from "./styles/animation";
 
 const styles = stylex.create({
-  main: {
-    paddingTop: "4rem",
-    paddingBottom: "4rem",
+  introSection: {
+    paddingTop: "2rem",
   },
+  divider: {
+    borderColor: colorTokens.surfaceIndicator,
+    width: "45%",
+    marginLeft: "auto",
+    marginRight: "auto",
+  },
+  projectsGrid: {
+    alignItems: "center",
+    display: "grid",
+    gridGap: "3rem",
+    gridTemplateColumns: "repeat(auto-fill, minmax(16rem, 1fr))",
+  },
+  techStack: {
+    alignItems: "center",
+    display: "flex",
+    justifyContent: "center",
+    gap: "1rem",
+  },
+  logoBG: {
+    alignItems: "center",
+    backgroundColor: colorTokens.surfaceOpacity,
+    borderRadius: globalTokens.borderRadius24,
+    display: "flex",
+    justifyContent: "center",
+    padding: "0.5rem 0.5rem",
+  },
+  /** About Section */
   grid: {
     alignItems: "center",
     display: "grid",
@@ -45,25 +74,15 @@ const styles = stylex.create({
     top: 0,
     zIndex: -1,
   },
-  projectSection: {
-    // backgroundColor: colorTokens.surfaceSecondary,
-    paddingTop: "4rem",
-    paddingBottom: "4rem",
-  },
-  divider: {
-    borderColor: colorTokens.surfaceIndicator,
-    width: "25%",
-    marginLeft: "auto",
-    marginRight: "auto",
-  },
-  projectsGrid: {
+  snippetGrid: {
     alignItems: "center",
     display: "grid",
-    gridGap: "2rem",
-    gridTemplateColumns: "repeat(auto-fill, minmax(16rem, 1fr))",
+    gridGap: "0",
+    gridTemplateColumns: "repeat(auto-fill, minmax(10rem, 1fr))",
   },
   card: {
     alignItems: "center",
+    backgroundColor: colorTokens.surfacePrimary,
     borderColor: colorTokens.surfaceIndicator,
     borderWidth: "0.125rem",
     borderStyle: "solid",
@@ -71,19 +90,8 @@ const styles = stylex.create({
     display: "flex",
     justifyContent: "center",
     padding: "0.5rem",
+    position: "relative",
     textAlign: "center",
-  },
-  cardLight: {
-    backgroundColor: colorTokens.surfaceSecondary,
-  },
-  cardDark: {
-    backgroundColor: colorTokens.surfacePrimary,
-  },
-  snippetGrid: {
-    alignItems: "center",
-    display: "grid",
-    gridGap: "0",
-    gridTemplateColumns: "repeat(auto-fill, minmax(10rem, 1fr))",
   },
   cardTwist: {
     transform: "rotate(-4deg) translateZ(0px)",
@@ -101,8 +109,8 @@ const styles = stylex.create({
 
 export default function Home() {
   return (
-    <main {...mergeStyleXProps(stylex.props(styles.main), "base-52")}>
-      <section className="container padding-default">
+    <div className="base-96 container padding-default">
+      <section {...stylex.props(styles.introSection)}>
         <Typography as="h1" styleOf="headlineOne">
           I'm Megan — a Frontend Software Engineer,{" "}
           <Typography as="span" styleOf="headlineThree">
@@ -111,39 +119,60 @@ export default function Home() {
         </Typography>
       </section>
 
-      <section id="work" {...stylex.props(styles.projectSection)}>
-        <div className="container padding-default base-20">
-          <Typography as="h2" styleOf="headlineTwo">
-            Case studies
-          </Typography>
+      <section id="work" className="base-20">
+        <Typography as="h2" styleOf="headlineTwo">
+          Case studies
+        </Typography>
 
+        <article {...stylex.props(styles.projectsGrid)}>
           <div>
-            <div className="base-16">
-              <article className="base-8">
-                <Typography>
-                  <InlineLink
-                    href="https://larchwoodworks.com/"
-                    target="_blank"
-                  >
-                    Larch Woodworks
-                  </InlineLink>{" "}
-                  Next.js and Convex marketing site and future admin side.
-                </Typography>
-              </article>
+            <Image
+              src={Larch}
+              alt="Larch Woodworks"
+              sizes="100vw"
+              style={{
+                width: "100%",
+                height: "auto",
+                borderRadius: "0.75rem",
+              }}
+            />
+          </div>
 
-              <div>
-                <Image
-                  src={Larch}
-                  alt="Larch Woodworks"
-                  sizes="100vw"
-                  style={{
-                    width: "50%",
-                    height: "auto",
-                    borderRadius: "0.75rem",
-                  }}
-                />
-              </div>
-            </div>
+          <div className="base-8">
+            <InlineLink
+              styleOf="headlineFour"
+              href="https://larchwoodworks.com/"
+              target="_blank"
+              noUnderline
+            >
+              Larch Woodworks
+            </InlineLink>
+
+            <Typography>
+              A new website and logo were designed for Larch Woodworks. The
+              initial phase involved the development of a marketing site, and
+              the second phase is currently underway to construct an
+              administrative site.
+            </Typography>
+            <Typography>
+              Key features of the administrative site will include collecting
+              quote requests, customer information, managing pricing models and
+              materials.
+            </Typography>
+          </div>
+        </article>
+
+        <div {...stylex.props(styles.techStack)}>
+          <Typography styleOf="bodyLarge">Tech Stack:</Typography>
+          <div {...stylex.props(styles.logoBG)}>
+            <Image src={NextLogo} style={{ width: "50%" }} alt="Nextjs Logo" />
+          </div>
+          <div {...stylex.props(styles.logoBG)}>
+            <Image
+              src={ConvexLogo}
+              style={{ width: "50%" }}
+              alt="Convex Logo"
+            />
           </div>
         </div>
       </section>
@@ -153,8 +182,8 @@ export default function Home() {
       <section
         id="about"
         {...mergeStyleXProps(
-          stylex.props(styles.grid),
-          "base-20 container padding-default"
+          stylex.props(styles.grid, animationStyles.fadeIn),
+          "base-20"
         )}
       >
         <div className="base-16">
@@ -187,16 +216,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container padding-default base-20">
+      <section className="base-20">
         <Typography as="h3" styleOf="headlineTwo">
           Snippets
         </Typography>
 
         <Typography>About me highlight reel.</Typography>
         <div {...stylex.props(styles.snippetGrid)}>
-          <div
-            {...stylex.props(styles.card, styles.cardDark, styles.cardTwist)}
-          >
+          <div {...stylex.props(styles.card, styles.cardTwist)}>
             <Image
               src={SnipBear}
               alt="Larch Woodworks Logo"
@@ -207,9 +234,7 @@ export default function Home() {
             />
           </div>
 
-          <div
-            {...stylex.props(styles.card, styles.cardDark, styles.cardTwist2)}
-          >
+          <div {...stylex.props(styles.card, styles.cardTwist2)}>
             <Image
               src={SnipSnow}
               alt="Larch Woodworks Logo"
@@ -220,9 +245,7 @@ export default function Home() {
             />
           </div>
 
-          <div
-            {...stylex.props(styles.card, styles.cardDark, styles.cardTwist3)}
-          >
+          <div {...stylex.props(styles.card, styles.cardTwist3)}>
             <Image
               src={SnipTree}
               alt="Larch Woodworks Logo"
@@ -233,9 +256,7 @@ export default function Home() {
             />
           </div>
 
-          <div
-            {...stylex.props(styles.card, styles.cardDark, styles.cardTwist4)}
-          >
+          <div {...stylex.props(styles.card, styles.cardTwist4)}>
             <Image
               src={SnipHamock}
               alt="Larch Woodworks Logo"
@@ -247,6 +268,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

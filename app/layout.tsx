@@ -9,6 +9,7 @@ import { DarkMode } from "@/app/components/DarkMode";
 
 import { colorTokens } from "./styles/colorTokens.stylex";
 import "./globals.css";
+import { breakpoints } from "./styles/globalTokens.stylex";
 
 const PrimaryFont = Montserrat({
   variable: "--raleway",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 const styles = stylex.create({
   base: {
     backgroundColor: colorTokens.surfacePrimary,
-    paddingTop: "4rem",
+    paddingBottom: "4rem",
   },
   light: {
     colorScheme: "light",
@@ -58,11 +59,17 @@ const styles = stylex.create({
   },
   decorativeLineLeft: {
     height: "25%",
-    left: "2.75rem",
+    left: {
+      default: "1.5rem",
+      [breakpoints.medium]: "2.75rem",
+    },
   },
   decorativeLineRight: {
     height: "55%",
-    right: "2.75rem",
+    right: {
+      default: "1.5rem",
+      [breakpoints.medium]: "2.75rem",
+    },
   },
 });
 
@@ -81,7 +88,7 @@ export default async function RootLayout({
       {...stylex.props(styles[theme as keyof typeof styles])}
     >
       <body {...stylex.props(styles.base)}>
-        <div className="container padding-default">
+        <div className="container padding-large">
           <header {...stylex.props(styles.header)}>
             <div {...stylex.props(styles.menu)}>
               <TextLink href="#work">Work</TextLink>
@@ -102,7 +109,7 @@ export default async function RootLayout({
           {...stylex.props([styles.decorativeLine, styles.decorativeLineLeft])}
         />
 
-        {children}
+        <main>{children}</main>
 
         <div
           {...stylex.props([styles.decorativeLine, styles.decorativeLineRight])}

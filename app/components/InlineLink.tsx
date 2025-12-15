@@ -9,6 +9,7 @@ export interface InlineLinkProps
   extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   asChild?: boolean;
   children: React.ReactNode;
+  noUnderline?: boolean;
   styleOf?: TextTokenTypes;
 }
 
@@ -30,11 +31,15 @@ export const inlineLinkStyles = stylex.create({
     },
     padding: "0.25rem",
   },
+  noUnderline: {
+    textDecoration: "none",
+  },
 });
 
 export function InlineLink({
   asChild,
   children,
+  noUnderline,
   styleOf = "body",
   target,
   ...props
@@ -48,6 +53,7 @@ export function InlineLink({
         textTokens.base,
         textTokens[styleOf],
         inlineLinkStyles.base,
+        noUnderline && inlineLinkStyles.noUnderline,
       ])}
     >
       <Slottable>{children}</Slottable>
