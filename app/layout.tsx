@@ -50,9 +50,9 @@ const styles = stylex.create({
     gap: "1rem",
   },
   decorativeLine: {
-    borderLeftWidth: "2px",
+    borderLeftWidth: "0.25rem",
     borderLeftStyle: "solid",
-    borderLeftColor: colorTokens.border,
+    borderLeftColor: colorTokens.surfaceIndicator,
     position: "fixed",
     bottom: 0,
   },

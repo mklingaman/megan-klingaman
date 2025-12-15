@@ -3,16 +3,16 @@ import { colorPrimitives } from "./colorPrimitiives.stylex";
 
 export const colorTokens = stylex.defineVars({
   // surface
-  surfacePrimary: `light-dark(${colorPrimitives.light10} , ${colorPrimitives.dark10})`,
-  surfaceSecondary: `light-dark(${colorPrimitives.light20}, ${colorPrimitives.dark20})`,
-  surfaceInput: `light-dark(${colorPrimitives.light10}, ${colorPrimitives.dark10})`,
+  surfacePrimary: `light-dark(${colorPrimitives.primary0} , ${colorPrimitives.blue100})`,
+  surfaceSecondary: `light-dark(${colorPrimitives.green20}, ${colorPrimitives.blue80})`,
+  surfaceInput: `light-dark(${colorPrimitives.green10}, ${colorPrimitives.blue80})`,
   // content
-  contentPrimary: `light-dark(${colorPrimitives.dark10}, ${colorPrimitives.light10})`,
-  contentSecondary: `light-dark(${colorPrimitives.dark30}, ${colorPrimitives.light30})`,
-  contentActionPrimary: `light-dark(${colorPrimitives.dark30}, ${colorPrimitives.light20})`,
-  contentActionPrimaryHover: `light-dark(${colorPrimitives.dark40}, ${colorPrimitives.light40})`,
+  contentPrimary: `light-dark(${colorPrimitives.blue110}, ${colorPrimitives.green10})`,
+  contentSecondary: `light-dark(${colorPrimitives.blue90}, ${colorPrimitives.blue10})`,
+  contentActionPrimary: `light-dark(${colorPrimitives.primary50}, ${colorPrimitives.primary0})`,
+  contentActionPrimaryHover: `light-dark(${colorPrimitives.blue110}, ${colorPrimitives.blue60})`,
   //
-  border: `light-dark(${colorPrimitives.lightTonal40}, ${colorPrimitives.dark60})`,
-  borderInput: `light-dark(${colorPrimitives.light20}, ${colorPrimitives.dark30})`,
-  surfaceIndicator:  `light-dark(${colorPrimitives.lightTonal20}, ${colorPrimitives.darkTonal60})`,
+  border: `light-dark(${colorPrimitives.primary20}, ${colorPrimitives.primary20})`,
+  borderInput: `light-dark(${colorPrimitives.primary50}, ${colorPrimitives.primary0})`,
+  surfaceIndicator:  `light-dark(${colorPrimitives.green30}, ${colorPrimitives.primary20})`,
 });

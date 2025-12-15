@@ -34,7 +34,7 @@ const styles = stylex.create({
     borderRadius: globalTokens.borderRadius8,
   },
   imgBorder: {
-    borderWidth: "0.25rem",
+    borderWidth: "0.125rem",
     borderStyle: "solid",
     borderColor: colorTokens.surfaceIndicator,
     borderRadius: globalTokens.borderRadius16,
@@ -46,7 +46,7 @@ const styles = stylex.create({
     zIndex: -1,
   },
   projectSection: {
-    backgroundColor: colorTokens.surfaceSecondary,
+    // backgroundColor: colorTokens.surfaceSecondary,
     paddingTop: "4rem",
     paddingBottom: "4rem",
   },
@@ -65,7 +65,7 @@ const styles = stylex.create({
   card: {
     alignItems: "center",
     borderColor: colorTokens.surfaceIndicator,
-    borderWidth: "1px",
+    borderWidth: "0.125rem",
     borderStyle: "solid",
     borderRadius: globalTokens.borderRadius16,
     display: "flex",
@@ -147,6 +147,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <hr {...stylex.props(styles.divider)} />
 
       <section
         id="about"
