@@ -2,7 +2,7 @@ import * as React from "react";
 import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { Montserrat } from 'next/font/google'
+import { Montserrat } from "next/font/google";
 
 import { TextLink } from "@/app/components";
 import { DarkMode } from "@/app/components/DarkMode";
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description: "Frontend Software Engineer with a focus in UI and accessibilty",
 };
 
-const baseStyles = stylex.create({
+const styles = stylex.create({
   base: {
     backgroundColor: colorTokens.surfacePrimary,
     paddingTop: "4rem",
@@ -46,8 +46,8 @@ const baseStyles = stylex.create({
     textAlign: "center",
   },
   menu: {
-    display: 'flex',
-    gap: '1rem'
+    display: "flex",
+    gap: "1rem",
   },
   decorativeLine: {
     borderLeftWidth: "2px",
@@ -72,20 +72,18 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const savedTheme = (await cookies()).get("color-theme");
-  const theme = savedTheme?.value || "dark";
-
-  const themeColors = theme === "light" ? "light" : "dark";
+  const theme = savedTheme?.value || "system";
 
   return (
     <html
       lang="en"
       className={PrimaryFont.className}
-      {...stylex.props(baseStyles[themeColors])}
+      {...stylex.props(styles[theme as keyof typeof styles])}
     >
-      <body {...stylex.props(baseStyles.base)}>
+      <body {...stylex.props(styles.base)}>
         <div className="container padding-default">
-          <header {...stylex.props(baseStyles.header)}>
-            <div {...stylex.props(baseStyles.menu)}>
+          <header {...stylex.props(styles.header)}>
+            <div {...stylex.props(styles.menu)}>
               <TextLink href="#work">Work</TextLink>
               <TextLink href="#about">About</TextLink>
               <TextLink
@@ -101,19 +99,13 @@ export default async function RootLayout({
         </div>
 
         <div
-          {...stylex.props([
-            baseStyles.decorativeLine,
-            baseStyles.decorativeLineLeft,
-          ])}
+          {...stylex.props([styles.decorativeLine, styles.decorativeLineLeft])}
         />
 
         {children}
 
         <div
-          {...stylex.props([
-            baseStyles.decorativeLine,
-            baseStyles.decorativeLineRight,
-          ])}
+          {...stylex.props([styles.decorativeLine, styles.decorativeLineRight])}
         />
       </body>
     </html>
