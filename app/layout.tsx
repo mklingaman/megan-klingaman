@@ -1,15 +1,19 @@
 import * as React from "react";
 import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { cookies } from "next/headers";
 import { Montserrat } from "next/font/google";
 
 import { TextLink } from "@/app/components";
 import { DarkMode } from "@/app/components/DarkMode";
+import LinkedInLogo from "@/public/LinkedInLogo.png";
 
 import { colorTokens } from "./styles/colorTokens.stylex";
 import "./globals.css";
 import { breakpoints } from "./styles/globalTokens.stylex";
+import { shareStyles } from "./styles/sharedStyles";
+import { mergeStyleXProps } from "./utilities";
 
 const PrimaryFont = Montserrat({
   variable: "--raleway",
@@ -24,7 +28,6 @@ export const metadata: Metadata = {
 const styles = stylex.create({
   base: {
     backgroundColor: colorTokens.surfacePrimary,
-    paddingBottom: "4rem",
   },
   light: {
     colorScheme: "light",
@@ -49,6 +52,10 @@ const styles = stylex.create({
   menu: {
     display: "flex",
     gap: "1rem",
+  },
+  footer: {
+    marginTop: "4rem",
+    textAlign: "center",
   },
   decorativeLine: {
     borderLeftWidth: "0.25rem",
@@ -93,12 +100,6 @@ export default async function RootLayout({
             <div {...stylex.props(styles.menu)}>
               <TextLink href="#work">Work</TextLink>
               <TextLink href="#about">About</TextLink>
-              <TextLink
-                href="https://www.linkedin.com/in/megan-klingaman/"
-                target="_blank"
-              >
-                LinkenIn
-              </TextLink>
             </div>
 
             <DarkMode initialTheme={theme} />
@@ -114,6 +115,26 @@ export default async function RootLayout({
         <div
           {...stylex.props([styles.decorativeLine, styles.decorativeLineRight])}
         />
+
+        <hr {...stylex.props(shareStyles.divider)} />
+
+        <footer
+          {...mergeStyleXProps(
+            stylex.props(styles.footer),
+            "container padding-default"
+          )}
+        >
+          <TextLink
+            href="https://www.linkedin.com/in/megan-klingaman/"
+            target="_blank"
+          >
+            <Image
+              src={LinkedInLogo}
+              alt="LinkedIn"
+              style={{ width: "70%", height: "auto" }}
+            />
+          </TextLink>
+        </footer>
       </body>
     </html>
   );

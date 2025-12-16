@@ -6,6 +6,7 @@ import { mergeStyleXProps } from "@/app/utilities";
 import Larch from "@/public/LarchWoodworks.jpg";
 import NextLogo from "@/public/nextjs.svg";
 import ConvexLogo from "@/public/convex.svg";
+import StyleXLogo from "@/public/stylex.svg";
 
 import SnipBear from "@/public/snippet-bear.jpg";
 import SnipSnow from "@/public/snippet-snowshoe.jpg";
@@ -15,16 +16,11 @@ import SnipHamock from "@/public/snippet-hamock.jpg";
 import { colorTokens } from "./styles/colorTokens.stylex";
 import { globalTokens } from "./styles/globalTokens.stylex";
 import { animationStyles } from "./styles/animation";
+import { shareStyles } from "./styles/sharedStyles";
 
 const styles = stylex.create({
   introSection: {
     paddingTop: "2rem",
-  },
-  divider: {
-    borderColor: colorTokens.surfaceIndicator,
-    width: "45%",
-    marginLeft: "auto",
-    marginRight: "auto",
   },
   projectsGrid: {
     alignItems: "center",
@@ -79,6 +75,7 @@ const styles = stylex.create({
     display: "grid",
     gridGap: "0",
     gridTemplateColumns: "repeat(auto-fill, minmax(10rem, 1fr))",
+    marginBottom: "3rem",
   },
   card: {
     alignItems: "center",
@@ -175,10 +172,17 @@ export default function Home() {
               alt="Convex Logo"
             />
           </div>
+          <div {...stylex.props(styles.logoBG)}>
+            <Image
+              src={StyleXLogo}
+              style={{ width: "70%" }}
+              alt="StyleX Logo"
+            />
+          </div>
         </div>
       </section>
 
-      <hr {...stylex.props(styles.divider)} />
+      <hr {...stylex.props(shareStyles.divider)} />
 
       <section
         id="about"
