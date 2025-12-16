@@ -11,6 +11,6 @@ export const animationStyles = stylex.create({
     animationTimingFunction: "linear",
     animationFillMode: "forwards",
     animationTimeline: "view()",
-    animationRange: "entry 25% cover 50%",
+    animationRange: "entry 0% cover 50%",
   },
 });
