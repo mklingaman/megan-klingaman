@@ -10,7 +10,7 @@ import StyleXLogo from "@/public/stylex.svg";
 
 import SnipBear from "@/public/snippet-bear.jpg";
 import SnipSnow from "@/public/snippet-snowshoe.jpg";
-import SnipTree from "@/public/snippet-texas-tree.jpg";
+import SnipHay from "@/public/snippet-hay.jpg";
 import SnipHamock from "@/public/snippet-hamock.jpg";
 
 import { colorTokens } from "./styles/colorTokens.stylex";
@@ -231,7 +231,7 @@ export default function Home() {
           <div {...stylex.props(styles.card, styles.cardTwist)}>
             <Image
               src={SnipBear}
-              alt="Larch Woodworks Logo"
+              alt="Grizzly Bear"
               style={{
                 width: "100%",
                 height: "auto",
@@ -242,7 +242,7 @@ export default function Home() {
           <div {...stylex.props(styles.card, styles.cardTwist2)}>
             <Image
               src={SnipSnow}
-              alt="Larch Woodworks Logo"
+              alt="Snowshoeing"
               style={{
                 width: "100%",
                 height: "auto",
@@ -252,8 +252,8 @@ export default function Home() {
 
           <div {...stylex.props(styles.card, styles.cardTwist3)}>
             <Image
-              src={SnipTree}
-              alt="Larch Woodworks Logo"
+              src={SnipHay}
+              alt="Border Collie and hay bale"
               style={{
                 width: "100%",
                 height: "auto",
@@ -264,7 +264,7 @@ export default function Home() {
           <div {...stylex.props(styles.card, styles.cardTwist4)}>
             <Image
               src={SnipHamock}
-              alt="Larch Woodworks Logo"
+              alt="Hammock"
               style={{
                 width: "100%",
                 height: "auto",
