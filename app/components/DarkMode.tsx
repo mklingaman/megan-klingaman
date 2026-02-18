@@ -2,23 +2,33 @@
 
 import * as React from "react";
 import { flushSync } from "react-dom";
+import { Toggle, type ToggleProps } from "@base-ui/react/toggle";
+import {
+  ToggleGroup,
+  type ToggleGroupProps,
+} from "@base-ui/react/toggle-group";
 import * as stylex from "@stylexjs/stylex";
-import { useToggleState } from "react-stately";
-import { useFocusRing, useSwitch, AriaSwitchProps } from "react-aria";
-import { Moon, Sun } from "feather-icons-react";
+import { useFocusRing } from "react-aria";
+import { Moon, Sun, Server } from "feather-icons-react";
 
 import { cookieAction } from "../actions/actions";
 import { globalTokens } from "../styles/globalTokens.stylex";
 import { colorTokens } from "../styles/colorTokens.stylex";
 
 const styles = stylex.create({
-  label: {
+  toggleGroup: {
+    display: "flex",
+    gap: "0.25rem",
+  },
+  toggleButton: {
+    borderRadius: "50%",
+    borderWidth: 0,
     alignItems: "center",
     backgroundColor: {
       default: colorTokens.surfacePrimary,
-      ":hover": colorTokens.surfaceSecondary,
+      ":hover": colorTokens.surfaceIndicator,
+      ":is([data-pressed])": colorTokens.surfaceSecondary,
     },
-    borderRadius: globalTokens.borderRadius16,
     color: {
       default: colorTokens.contentSecondary,
       ":hover": colorTokens.contentActionPrimaryHover,
@@ -33,43 +43,56 @@ const styles = stylex.create({
   },
 });
 
-function Toggle(props: AriaSwitchProps) {
-  const state = useToggleState(props);
-  const ref = React.useRef(null);
-  const { inputProps } = useSwitch(props, state, ref);
-  const { isFocusVisible, focusProps } = useFocusRing();
+interface ButtonToggleProps extends ToggleProps<string> {
+  label: string;
+}
 
+function ButtonToggle({
+  children,
+  value,
+  label,
+  pressed,
+  ...props
+}: ButtonToggleProps) {
+  const { isFocusVisible, focusProps } = useFocusRing();
   return (
-    <label
-      htmlFor="dark-mode"
-      aria-label="Dark Mode Toggle"
-      {...stylex.props([styles.label, isFocusVisible && styles.focus])}
+    <Toggle
+      aria-label={label}
+      value={value}
+      {...stylex.props([styles.toggleButton, isFocusVisible && styles.focus])}
+      {...focusProps}
+      {...props}
     >
-      <input
-        id="dark-mode"
-        className="visually-hidden"
-        {...inputProps}
-        {...focusProps}
-        ref={ref}
-      />
-      {state.isSelected ? <Sun /> : <Moon />}
-    </label>
+      {children}
+    </Toggle>
   );
 }
 
-export function DarkMode({ initialTheme }: { initialTheme: string }) {
-  const [theme, setTheme] = React.useState(initialTheme);
+function ThemeToggle({ ...props }: ToggleGroupProps<string>) {
+  return (
+    <ToggleGroup {...stylex.props(styles.toggleGroup)} {...props}>
+      <ButtonToggle label="Light Mode" value="light">
+        <Sun />
+      </ButtonToggle>
+      <ButtonToggle label="Dark Mode" value="dark">
+        <Moon />
+      </ButtonToggle>
+      <ButtonToggle label="System Mode" value="system">
+        <Server />
+      </ButtonToggle>
+    </ToggleGroup>
+  );
+}
 
-  function handleClick() {
+export function DarkMode() {
+  function handleClick(value: string[]) {
+    const newTheme = value[0];
     document.startViewTransition(() => {
-      flushSync(async () => {
-        const nextTheme = theme === "light" ? "dark" : "light";
-
-        await cookieAction(nextTheme);
-        setTheme(nextTheme);
+      flushSync(() => {
+        cookieAction(newTheme);
       });
     });
   }
 
-  return <Toggle onChange={handleClick} />;
+  return <ThemeToggle onValueChange={handleClick} />;
 }

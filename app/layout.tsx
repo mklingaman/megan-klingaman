@@ -85,7 +85,8 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const savedTheme = (await cookies()).get("color-theme");
+  const cookieStore = await cookies();
+  const savedTheme = cookieStore.get("color-theme");
   const theme = savedTheme?.value || "system";
 
   return (
@@ -102,7 +103,7 @@ export default async function RootLayout({
               <TextLink href="#about">About</TextLink>
             </div>
 
-            <DarkMode initialTheme={theme} />
+            <DarkMode />
           </header>
         </div>
 
@@ -121,7 +122,7 @@ export default async function RootLayout({
         <footer
           {...mergeStyleXProps(
             stylex.props(styles.footer),
-            "container padding-default"
+            "container padding-default",
           )}
         >
           <TextLink

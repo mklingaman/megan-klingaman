@@ -9,14 +9,15 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@base-ui/react": "^1.2.0",
+    "@next/third-parties": "^16.1.1",
     "@radix-ui/react-slot": "^1.2.4",
     "@stylexjs/stylex": "^0.17.2",
     "feather-icons-react": "^1.0.0",
-    "next": "16.0.10",
+    "next": "^16.1.1",
     "react": "^19.0.0",
     "react-aria": "^3.44.0",
-    "react-dom": "^19.0.0",
-    "react-stately": "^3.42.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@babel/runtime": "^7.28.4",
