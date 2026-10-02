@@ -12,8 +12,8 @@ import { useFocusRing } from "react-aria";
 import { Moon, Sun, Server } from "feather-icons-react";
 
 import { cookieAction } from "../actions/actions";
-import { globalTokens } from "../styles/globalTokens.stylex";
-import { colorTokens } from "../styles/colorTokens.stylex";
+import { globalTokens } from "../design-system/globalTokens.stylex";
+import { colorTokens } from "../design-system/colorTokens.stylex";
 
 const styles = stylex.create({
   toggleGroup: {
