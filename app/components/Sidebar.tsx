@@ -126,7 +126,7 @@ export function Sidebar() {
 
         <TextLink
           variant="secondary"
-          href="https://github.com/meganklingaman"
+          href="https://github.com/mklingaman"
           target="_blank"
           rel="noopener"
         >

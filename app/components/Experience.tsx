@@ -50,7 +50,7 @@ export function Experience() {
       <article {...mergeStyleXProps(stylex.props(styles.row), "base-16")}>
         <div className="base-8">
           <Typography as="h3" styleOf="bodyMedium">
-            Senior Frontend Engineer · SoFi
+            Senior Software Engineer · SoFi
           </Typography>
           <Typography styleOf="meta">Dec 2016 — Nov 2025</Typography>
         </div>
