@@ -74,7 +74,7 @@ export function Sidebar() {
           Frontend Engineer, <br />
           <Typography as="span" styleOf="eyebrow">
             {" "}
-            with a passion for CSS and accessiblity
+            with a passion for CSS and accessibility
           </Typography>
         </Typography>
       </section>
@@ -111,8 +111,8 @@ export function Sidebar() {
         </Typography>
       </section>
 
-      <section {...stylex.props(styles.actionsFlex)}>
-        <TextLink variant="primary" href="mailto:megan.klingaman@gmail.com">
+      <nav {...stylex.props(styles.actionsFlex)}>
+        <TextLink variant="primary" href="mailto:meganklingaman@pm.me">
           Email me
         </TextLink>
         <TextLink
@@ -123,6 +123,15 @@ export function Sidebar() {
         >
           LinkedIn
         </TextLink>
+
+        <TextLink
+          variant="secondary"
+          href="https://github.com/meganklingaman"
+          target="_blank"
+          rel="noopener"
+        >
+          GitHub
+        </TextLink>
         <TextLink
           variant="ghost"
           href="/Megan-Klingaman-Resume.pdf"
@@ -131,7 +140,7 @@ export function Sidebar() {
         >
           Résumé
         </TextLink>
-      </section>
+      </nav>
     </div>
   );
 }
